@@ -1,0 +1,62 @@
+#include <stdio.h>
+
+struct student {
+    char stud_name[20];
+    int stud_RollNo;
+    int stud_Marks;
+};
+
+
+void bubbleSort(struct student stud[], int n) {
+    struct student temp;
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (stud[j].stud_Marks < stud[j + 1].stud_Marks) {
+                // Swap if current student's marks are less than the next student's
+                temp = stud[j];
+                stud[j] = stud[j + 1];
+                stud[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int main() {
+    struct student stud[10];
+    int n;
+
+    printf("Enter the number of students (max 10): ");
+    scanf("%d", &n);
+
+    if (n > 10 || n < 1) {
+        printf("Invalid number of students. Please enter between 1 and 10.\n");
+        return 1;
+    }
+
+    for (int i = 0; i < n; i++) {
+        printf("\nEnter details for student %d:\n", i + 1);
+
+        printf("Enter student name: ");
+        scanf("%s", stud[i].stud_name);
+
+        printf("Enter student Roll No.: ");
+        scanf("%d", &stud[i].stud_RollNo);
+
+        printf("Enter student marks: ");
+        scanf("%d", &stud[i].stud_Marks);
+    }
+
+  
+    bubbleSort(stud, n);
+
+    printf("\n--- Student Details (Sorted by Marks: Highest to Lowest) ---\n");
+    for (int i = 0; i < n; i++) {
+        printf("\nStudent %d\n", i + 1);
+        printf("Name: %s\n", stud[i].stud_name);
+        printf("Roll No.: %d\n", stud[i].stud_RollNo);
+        printf("Marks: %d\n", stud[i].stud_Marks);
+    }
+
+    return 0;
+}
+
